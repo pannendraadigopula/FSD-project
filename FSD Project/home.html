@@ -1,0 +1,205 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Airline Reservation System</title>
+
+  <!-- CSS -->
+  <link rel="stylesheet" href="home.css">
+
+  <!-- Google Fonts -->
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;600&display=swap" rel="stylesheet">
+
+  <!-- Icons -->
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
+</head>
+<body>
+<section id="header">
+    <a href="#"><h2 class="logo">Sky<span>Reserve</span> ✈️</h2></a>
+
+    <div class="menu-toggle" onclick="toggleMenu()">☰</div>
+
+    <ul id="navbar">
+        <li><a class="active" href="index.html">Home</a></li>
+        <li><a href="wishlist.html"><i class="fa fa-heart"></i> Wishlist</a></li>
+        <li><a href="MyTrips.html">MyTrips</a></li>
+        <!--<li><a href="auth.html" class="login-btn">Login/SignUp</a></li>-->
+        <div id="userSection">
+  <a href="index.html">Login / Signup</a>
+</div>
+    </ul>
+</section>
+
+<!-- HERO SECTION -->
+
+<section class="hero">
+
+  <!-- Moving Clouds -->
+  <div class="cloud cloud1"></div>
+  <div class="cloud cloud2"></div>
+
+  <!-- Glass Card -->
+  <div class="glass-card">
+    <div class="plane">✈️</div>
+
+    <h1>SEAMLESS FIGHTS, ENDLESS DESTINATIONS!!</h1>
+    <p>BOOK FLIGHTS.EXPLORE DREAMS.ONLY WITH SKYRESERVE.</p>
+
+    <a href="flightsearch.html.html" class="explore-btn">Explore Now</a>
+  </div>
+
+</section>
+<!-- OFFERS -->
+
+<section class="offers-section">
+    <h2 class="offers-title">Offers</h2>
+
+    <div class="slider">
+        <div class="slider-track" id="sliderTrack">
+            <div class="offer-card">
+    <h3>Weekend Special</h3>
+    <p>Exciting weekend flight deals.</p>
+</div>
+
+<div class="offer-card">
+    <h3>First Flight Offer</h3>
+    <p>Get up to 30% off on your first booking.</p>
+</div>
+
+<div class="offer-card">
+    <h3>Student Offer</h3>
+    <p>Special discounts for students.</p>
+</div>
+
+<div class="offer-card">
+    <h3>Bank Cashback</h3>
+    <p>20% cashback using partner banks.</p>
+</div>
+
+        </div>
+    </div>
+</section>
+<!-- PARTNER AIRLINES -->
+<section class="explore-section">
+    <h2 class="explore-title">Places to Explore</h2>
+
+    <div class="explore-slider">
+        <div class="explore-track" id="exploreTrack">
+
+            <div class="explore-card">
+                <img src="C:\FSD Project\images\e1.png" alt="">
+                <div class="overlay">
+                    <h3>Maldives</h3>
+                    <p>Tropical Paradise</p>
+                </div>
+            </div>
+
+            <div class="explore-card">
+                <img src="C:\FSD Project\images\e2.jpeg" alt="">
+                <div class="overlay">
+                    <h3>Paris</h3>
+                    <p>City of Love</p>
+                </div>
+            </div>
+
+            <div class="explore-card">
+                <img src="C:\FSD Project\images\e3.png" alt="">
+                <div class="overlay">
+                    <h3>Switzerland</h3>
+                    <p>Snowy Mountains</p>
+                </div>
+            </div>
+
+            <div class="explore-card">
+                <img src="C:\FSD Project\images\e4.png" alt="">
+                <div class="overlay">
+                    <h3>Bali</h3>
+                    <p>Island Escape</p>
+                </div>
+            </div>
+
+            <div class="explore-card">
+                <img src="C:\FSD Project\images\e5.jpeg" alt="">
+                <div class="overlay">
+                    <h3>Dubai</h3>
+                    <p>Luxury & Skyline</p>
+                </div>
+            </div>
+
+        </div>
+    </div>
+</section>
+
+<!-- FAQ -->
+
+<section class="faq-section">
+    <h2 class="faq-title">Frequently Asked Questions</h2>
+
+    <div class="faq-container">
+
+        <div class="faq-item">
+            <div class="faq-question">
+                <span>How can I book a flight?</span>
+                <span class="icon">+</span>
+            </div>
+            <div class="faq-answer">
+                You can book flights easily by searching destinations, selecting dates, and completing payment securely.
+            </div>
+        </div>
+
+        <div class="faq-item">
+            <div class="faq-question">
+                <span>Can I cancel my booking?</span>
+                <span class="icon">+</span>
+            </div>
+            <div class="faq-answer">
+                Yes, cancellations are allowed depending on fare rules. Refunds will be processed accordingly.
+            </div>
+        </div>
+
+        <div class="faq-item">
+            <div class="faq-question">
+                <span>Are there student discounts available?</span>
+                <span class="icon">+</span>
+            </div>
+            <div class="faq-answer">
+                Yes, students can enjoy special discounts by verifying their student ID during booking.
+            </div>
+        </div>
+
+        <div class="faq-item">
+            <div class="faq-question">
+                <span>Do you offer cashback with banks?</span>
+                <span class="icon">+</span>
+            </div>
+            <div class="faq-answer">
+                We partner with major banks to offer cashback and exclusive deals on payments.
+            </div>
+        </div>
+
+    </div>
+</section>
+
+<!-- FOOTER -->
+
+<footer class="footer">
+
+<p>© 2026 SkyBook. All Rights Reserved.</p>
+
+</footer>
+
+<!-- Firebase SDK -->
+<script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-app-compat.js"></script>
+<script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-auth-compat.js"></script>
+<script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-firestore-compat.js"></script>
+<script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-analytics-compat.js"></script>
+
+<!-- Firebase Config -->
+<script src="firebase-config.js"></script>
+
+<!-- Home Page Logic -->
+<script src="home.js"></script>
+</body>
+
+</html>

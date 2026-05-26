@@ -1,0 +1,275 @@
+<!DOCTYPE html>
+<html>
+
+<head>
+
+<title>SkyReserve Payment</title>
+
+<link rel="stylesheet" href="payment.css">
+
+<link rel="stylesheet"
+href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
+
+</head>
+
+<body>
+
+<h1 class="title">SkyReserve Secure Payment ✈️</h1>
+
+
+<!-- BOOKING SUMMARY -->
+
+<div class="booking-summary">
+
+<h2>Booking Summary</h2>
+
+<p><b>Passenger:</b> <span id="passengerName"></span></p>
+
+<p><b>Seats:</b> <span id="seatNumbers"></span></p>
+
+<p><b>Total Price:</b> ₹ <span id="totalPrice"></span></p>
+
+</div>
+
+
+<div class="payment-container">
+
+<div class="payment-methods">
+
+<button class="method active" onclick="showMethod('card')">
+<i class="fa-solid fa-credit-card"></i> Card
+</button>
+
+<button class="method" onclick="showMethod('upi')">
+<i class="fa-brands fa-google-pay"></i> UPI
+</button>
+
+<button class="method" onclick="showMethod('qr')">
+<i class="fa-solid fa-qrcode"></i> Scan & Pay
+</button>
+
+</div>
+
+
+<!-- CARD PAYMENT -->
+
+<div class="payment-box" id="card">
+
+<h3>Pay with Card</h3>
+
+<input type="text" placeholder="Card Number">
+
+<input type="text" placeholder="Card Holder Name">
+
+<div class="row">
+
+<input type="text" placeholder="MM/YY">
+
+<input type="text" placeholder="CVV">
+
+</div>
+
+<button class="pay-btn" onclick="paySuccess()">Pay Now</button>
+
+</div>
+
+
+<!-- UPI PAYMENT -->
+
+<div class="payment-box hidden" id="upi">
+
+<h3>UPI Payment</h3>
+
+<input type="text" placeholder="Enter UPI ID">
+
+<div class="upi-icons">
+
+<img src="https://upload.wikimedia.org/wikipedia/commons/5/5f/PhonePe_Logo.svg">
+
+<img src="https://upload.wikimedia.org/wikipedia/commons/f/fa/Google_Pay_Logo.svg">
+
+<img src="https://upload.wikimedia.org/wikipedia/commons/2/2a/Paytm_logo.png">
+
+</div>
+
+<button class="pay-btn" onclick="paySuccess()">Pay Now</button>
+
+</div>
+
+
+<!-- QR PAYMENT -->
+
+<div class="payment-box hidden" id="qr">
+
+<h3>Scan & Pay</h3>
+
+<img class="qr"
+src="https://api.qrserver.com/v1/create-qr-code/?size=200x200&data=SkyReservePayment">
+
+<p>Scan with any UPI app</p>
+
+<button class="pay-btn" onclick="paySuccess()">I Have Paid</button>
+
+</div>
+
+</div>
+
+
+
+<!-- SUCCESS POPUP -->
+
+<div class="success-popup" id="successBox">
+
+<i class="fa-solid fa-circle-check"></i>
+
+<h2>Payment Successful!</h2>
+
+<p>Your boarding pass is ready</p>
+
+<button onclick="showTicket()">View Boarding Pass</button>
+
+</div>
+
+
+
+<!-- BOARDING PASS -->
+
+<div class="ticket" id="ticketBox">
+
+<h2>✈️ SkyReserve Boarding Pass</h2>
+
+<p><b>Passenger:</b> <span id="ticketName"></span></p>
+
+<p><b>Seat:</b> <span id="ticketSeat"></span></p>
+
+<p><b>Flight:</b> SR202</p>
+
+<p><b>Gate:</b> A12</p>
+
+<p><b>Boarding:</b> 08:30 AM</p>
+
+<p><b>Status:</b> Confirmed</p>
+
+<img id="ticketQR"
+src="https://api.qrserver.com/v1/create-qr-code/?size=150x150&data=SkyReserveBoarding">
+
+<button onclick="downloadTicket()">Download Ticket</button>
+
+</div>
+
+
+<!-- Firebase SDK -->
+<script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-app-compat.js"></script>
+<script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-auth-compat.js"></script>
+<script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-firestore-compat.js"></script>
+<script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-analytics-compat.js"></script>
+
+<!-- Firebase Config -->
+<script src="firebase-config.js"></script>
+
+<script>
+
+
+// GET DATA FROM LOCAL STORAGE
+
+let passengerName = localStorage.getItem("passengerName") || "Guest";
+
+let seats = JSON.parse(localStorage.getItem("selectedSeats")) || [];
+
+let totalPrice = parseInt(localStorage.getItem("flightPrice")) || 0;
+
+
+// DISPLAY DATA
+
+document.getElementById("passengerName").innerText = passengerName;
+
+document.getElementById("seatNumbers").innerText = seats.join(", ");
+
+document.getElementById("totalPrice").innerText = totalPrice;
+
+
+// PAYMENT METHOD SWITCH
+
+function showMethod(methodId) {
+
+document.querySelectorAll(".payment-box").forEach(box => {
+
+box.classList.add("hidden");
+
+});
+
+document.getElementById(methodId).classList.remove("hidden");
+
+document.querySelectorAll(".method").forEach(btn => {
+
+btn.classList.remove("active");
+
+});
+
+event.target.classList.add("active");
+
+}
+
+
+// PAYMENT SUCCESS - Save booking to Firestore
+
+function paySuccess() {
+
+document.getElementById("successBox").style.display = "block";
+
+// Save completed booking to Firestore
+const user = auth.currentUser;
+if (user) {
+  const bookingData = {
+    passengerName: passengerName,
+    seats: seats,
+    totalPrice: totalPrice,
+    airline: localStorage.getItem("airline") || "Unknown",
+    status: "Confirmed",
+    paymentDate: firebase.firestore.FieldValue.serverTimestamp(),
+    flight: "SR202",
+    gate: "A12",
+    boarding: "08:30 AM"
+  };
+
+  db.collection("users").doc(user.uid).collection("bookings").add(bookingData)
+    .then((docRef) => {
+      console.log("✅ Booking saved to Firestore with ID:", docRef.id);
+    })
+    .catch((error) => {
+      console.error("❌ Error saving booking:", error);
+    });
+} else {
+  console.log("⚠️ User not logged in - booking saved locally only");
+}
+
+}
+
+
+// SHOW TICKET
+
+function showTicket() {
+
+document.getElementById("successBox").style.display = "none";
+
+document.getElementById("ticketBox").style.display = "block";
+
+document.getElementById("ticketName").innerText = passengerName;
+
+document.getElementById("ticketSeat").innerText = seats.join(", ");
+
+}
+
+
+// DOWNLOAD TICKET
+
+function downloadTicket() {
+
+window.print();
+
+}
+
+</script>
+
+</body>
+</html>

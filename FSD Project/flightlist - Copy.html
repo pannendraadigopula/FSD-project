@@ -1,0 +1,311 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<title>SkyReserve Flights</title>
+
+<style>
+
+body{
+margin:0;
+font-family:Arial, Helvetica, sans-serif;
+background:linear-gradient(#cfefff,#ffffff);
+overflow-x:hidden;
+}
+
+/* HEADER */
+
+header{
+background:#9ed8ff;
+padding:20px;
+text-align:center;
+box-shadow:0 3px 10px rgba(0,0,0,0.1);
+}
+
+header h1{
+margin:0;
+color:#003366;
+}
+
+header p{
+margin:5px;
+color:#003366;
+}
+
+/* CLOUD ANIMATION */
+
+.cloud{
+position:absolute;
+top:60px;
+width:200px;
+opacity:0.8;
+animation:cloudMove 60s linear infinite;
+}
+
+.cloud2{
+top:120px;
+width:150px;
+animation-duration:80s;
+}
+
+@keyframes cloudMove{
+from{left:-250px;}
+to{left:110%;}
+}
+
+/* MAIN CONTAINER */
+
+.container{
+width:90%;
+margin:auto;
+margin-top:30px;
+}
+
+/* SEARCH SUMMARY */
+
+.summary{
+background:white;
+border-radius:12px;
+padding:15px;
+display:flex;
+justify-content:space-around;
+box-shadow:0 4px 12px rgba(0,0,0,0.1);
+font-size:16px;
+margin-bottom:25px;
+}
+
+/* FLIGHT CARD */
+
+.flight-card{
+background:white;
+border-radius:12px;
+padding:20px;
+margin-bottom:18px;
+display:flex;
+align-items:center;
+justify-content:space-between;
+box-shadow:0 6px 14px rgba(0,0,0,0.1);
+transition:0.3s;
+}
+
+.flight-card:hover{
+transform:translateY(-4px);
+box-shadow:0 10px 20px rgba(0,0,0,0.15);
+}
+
+/* AIRLINE */
+
+.airline{
+display:flex;
+align-items:center;
+gap:10px;
+}
+
+.airline img{
+width:55px;
+}
+
+/* TIME */
+
+.time{
+text-align:center;
+}
+
+.time h3{
+margin:5px;
+color:#003366;
+}
+
+.time small{
+color:gray;
+}
+
+/* PRICE */
+
+.price-box{
+text-align:right;
+}
+
+.price{
+font-size:18px;
+color:#0077cc;
+font-weight:bold;
+margin-bottom:5px;
+}
+
+/* BUTTON */
+
+.book-btn{
+background:#4db8ff;
+border:none;
+color:white;
+padding:10px 16px;
+border-radius:6px;
+cursor:pointer;
+transition:0.3s;
+}
+
+.book-btn:hover{
+background:#1aa3ff;
+transform:scale(1.05);
+}
+
+</style>
+</head>
+
+<body>
+
+<!-- CLOUDS -->
+
+<img class="cloud" src="https://pngimg.com/uploads/cloud/cloud_PNG16.png">
+<img class="cloud cloud2" src="https://pngimg.com/uploads/cloud/cloud_PNG16.png">
+
+<header>
+<h1>SkyReserve ✈</h1>
+<p>Select Your Flight</p>
+</header>
+
+<div class="container">
+
+<div class="summary">
+<div><b>From:</b> <span id="from"></span></div>
+<div><b>To:</b> <span id="to"></span></div>
+<div><b>Date:</b> <span id="date"></span></div>
+</div>
+
+<div id="flightContainer"></div>
+
+</div>
+
+<!-- Firebase SDK -->
+<script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-app-compat.js"></script>
+<script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-auth-compat.js"></script>
+<script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-firestore-compat.js"></script>
+<script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-analytics-compat.js"></script>
+
+<!-- Firebase Config -->
+<script src="firebase-config.js"></script>
+
+<script>
+
+/* GET DATA FROM FLIGHT SEARCH PAGE */
+
+const params = new URLSearchParams(window.location.search)
+
+const cityCodes={
+vja:"Vijayawada",
+hyd:"Hyderabad",
+tir:"Tirupati",
+ch:"Chennai",
+ben:"Bengaluru"
+}
+
+const from=cityCodes[params.get("from")]
+const to=cityCodes[params.get("to")]
+
+const dateRaw=params.get("date")
+const date=new Date(dateRaw).toDateString()
+
+document.getElementById("from").innerText=from
+document.getElementById("to").innerText=to
+document.getElementById("date").innerText=date
+
+/* AIRLINES */
+
+const airlines=[
+
+{name:"IndiGo",logo:"images/l1.png"},
+{name:"Air India",logo:"images/l2.png"},
+{name:"Vistara",logo:"images/l3.png"},
+{name:"SpiceJet",logo:"images/l4.png"},
+{name:"Akasa Air",logo:"images/l5.png"}
+
+]
+
+function formatTime(hour){
+
+let ampm=hour>=12?"PM":"AM"
+let h=hour%12
+if(h==0)h=12
+
+return h+":00 "+ampm
+
+}
+
+const container=document.getElementById("flightContainer")
+
+/* GENERATE 15 FLIGHTS */
+
+for(let i=0;i<15;i++){
+
+let airline=airlines[Math.floor(Math.random()*airlines.length)]
+
+let depHour=Math.floor(Math.random()*24)
+let duration=Math.floor(Math.random()*5)+1
+let arrHour=(depHour+duration)%24
+
+let price=Math.floor(Math.random()*4000)+3000
+
+let flight=`
+
+<div class="flight-card">
+
+<div class="airline">
+<img src="${airline.logo}">
+<div>${airline.name}</div>
+</div>
+
+<div class="time">
+<h3>${formatTime(depHour)} → ${formatTime(arrHour)}</h3>
+<small>${duration}h duration</small>
+</div>
+
+<div class="price-box">
+<div class="price">₹${price}</div>
+<button class="book-btn" onclick="bookFlight('${airline.name}',${price})">
+Book Now
+</button>
+</div>
+
+</div>
+
+`
+
+container.innerHTML+=flight
+
+}
+
+/* BOOK FLIGHT - Save to Firestore */
+
+function bookFlight(name,price){
+
+localStorage.setItem("airline",name)
+localStorage.setItem("price",price)
+
+// Save flight selection to Firestore if user is logged in
+const user = auth.currentUser;
+if (user) {
+  db.collection("users").doc(user.uid).collection("currentBooking").doc("flight").set({
+    airline: name,
+    price: price,
+    from: from,
+    to: to,
+    date: date,
+    selectedAt: firebase.firestore.FieldValue.serverTimestamp()
+  }).then(() => {
+    console.log("✅ Flight selection saved to Firestore");
+  }).catch((error) => {
+    console.error("❌ Error saving flight:", error);
+  });
+}
+
+window.location.href="seat.html"
+
+}
+
+</script>
+
+</body>
+</html>

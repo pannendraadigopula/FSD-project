@@ -1,0 +1,68 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>SkyReserve - Passenger Details</title>
+  <link rel="stylesheet" href="passenger.css" />
+  <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css" rel="stylesheet">
+</head>
+<body>
+  <div class="container">
+    <h1><i class="fa-solid fa-plane"></i> SkyReserve</h1>
+    <p class="subtitle">Passenger Details</p>
+
+    <div class="progress-bar">
+      <div class="step active">Seat</div>
+      <div class="step active">Passengers</div>
+      <div class="step">Payment</div>
+    </div>
+
+    <form id="passengerForm">
+      <div class="card">
+        <h2><i class="fa-solid fa-user"></i> Basic Information</h2>
+      <input type="text" id="name" placeholder="Full Name" required>
+
+<input type="number" id="age" placeholder="Age" required>
+
+<select id="gender" required>
+<option value="">Gender</option>
+<option>Male</option>
+<option>Female</option>
+<option>Other</option>
+</select>
+      </div>
+
+      <div class="card">
+        <h2><i class="fa-solid fa-passport"></i> Travel Documents</h2>
+        <input type="text" placeholder="Passport Number" required />
+        <input type="text" placeholder="Visa Type" />
+        <input type="date" placeholder="Visa Expiry" />
+      </div>
+
+      <div class="card">
+        <h2><i class="fa-solid fa-star"></i> Preferences</h2>
+        <label><input type="checkbox" /> <i class="fa-solid fa-utensils"></i> Meal Preference</label>
+        <label><input type="checkbox" /> <i class="fa-solid fa-couch"></i> Extra Legroom</label>
+        <label><input type="checkbox" /> <i class="fa-solid fa-bolt"></i> Priority Boarding</label>
+        <label><input type="checkbox" /> <i class="fa-solid fa-wifi"></i> In-flight WiFi</label>
+        <label><input type="checkbox" /> <i class="fa-solid fa-headphones"></i> Entertainment Access</label>
+        <label><input type="checkbox" /> <i class="fa-solid fa-baby"></i> Traveling with Infant</label>
+      </div>
+
+     <button type="submit" class="submit-btn">Continue to Payment →</button>
+    </form>
+  </div>
+
+  <!-- Firebase SDK -->
+  <script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-app-compat.js"></script>
+  <script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-auth-compat.js"></script>
+  <script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-firestore-compat.js"></script>
+  <script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-analytics-compat.js"></script>
+
+  <!-- Firebase Config -->
+  <script src="firebase-config.js"></script>
+
+  <script src="passenger.js"></script>
+</body>
+</html>

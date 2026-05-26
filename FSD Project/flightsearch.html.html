@@ -1,0 +1,146 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>flight booking</title>
+
+<link rel="stylesheet" href="flightsearch.css.css">
+
+</head>
+
+<body>
+
+<h1 style="color: white;"><b>Where <span style="color: rgb(138, 102, 49);">to</span> Next?</b></h1>
+<div class="logout">
+    <button id="1">logout</button>
+</div>
+
+<div id="search">
+
+<select id="from">
+<option value="select">From</option>
+<option value="vja">Vijayawada</option>
+<option value="hyd">Hyderbad</option>
+<option value="tir">Tirupati</option>
+<option value="ch">Chennai</option>
+<option value="ben">benguluru</option>
+</select>
+
+<select id="to">
+<option value="select">To</option>
+<option value="vja">Vijayawada</option>
+<option value="hyd">Hyderbad</option>
+<option value="tir">Tirupati</option>
+<option value="ch">Chennai</option>
+<option value="ben">Benguluru</option>
+</select>
+
+<div class="date">
+<input type="date" id="dateInput" required>
+</div>
+
+
+
+
+<div class="wrapper">
+  
+
+  <button class="select-btn" id="selectBtn" onclick="toggleList()">
+    <span id="btnText">Select passengers &amp; class</span>
+    <span class="select-arrow"></span>
+  </button>
+
+  <div class="select-list" id="selectList">
+
+    <div class="list-section">Passengers</div>
+
+    <div class="list-row">
+      <div>
+        <div class="row-name">Adults</div>
+        <div class="row-sub">12 years and above</div>
+      </div>
+      <div class="counter">
+        <button class="cnt-btn" id="adultMinus" onclick="change('adult',-1)">−</button>
+        <span class="cnt-val" id="adultVal">1</span>
+        <button class="cnt-btn" onclick="change('adult',1)">+</button>
+      </div>
+    </div>
+
+    <div class="list-row">
+      <div>
+        <div class="row-name">Children</div>
+        <div class="row-sub">2 – 11 years</div>
+      </div>
+      <div class="counter">
+        <button class="cnt-btn" id="childMinus" onclick="change('child',-1)">−</button>
+        <span class="cnt-val" id="childVal">0</span>
+        <button class="cnt-btn" onclick="change('child',1)">+</button>
+      </div>
+    </div>
+
+    <div class="list-row">
+      <div>
+        <div class="row-name">Infants</div>
+        <div class="row-sub">Under 2 years</div>
+      </div>
+      <div class="counter">
+        <button class="cnt-btn" id="infantMinus" onclick="change('infant',-1)">−</button>
+        <span class="cnt-val" id="infantVal">0</span>
+        <button class="cnt-btn" onclick="change('infant',1)">+</button>
+      </div>
+    </div>
+
+    <div class="list-section">Cabin Class</div>
+
+    <div class="class-row selected" id="cls-Economy" onclick="selectClass('Economy')">
+      <div class="radio-circle"><div class="radio-dot"></div></div>
+      <span class="class-icon">💺</span>
+      <div>
+        <div class="class-label">Economy</div>
+        <div class="class-desc">Standard seating</div>
+      </div>
+    </div>
+
+    <div class="class-row" id="cls-Premium" onclick="selectClass('Premium')">
+      <div class="radio-circle"><div class="radio-dot"></div></div>
+      <span class="class-icon">⭐</span>
+      <div>
+        <div class="class-label">Premium Economy</div>
+        <div class="class-desc">Extra legroom &amp; comfort</div>
+      </div>
+    </div>
+
+    <div class="class-row" id="cls-Business" onclick="selectClass('Business')">
+      <div class="radio-circle"><div class="radio-dot"></div></div>
+      <span class="class-icon">🥂</span>
+      <div>
+        <div class="class-label">Business</div>
+        <div class="class-desc">Lie-flat seats &amp; lounge access</div>
+      </div>
+    </div>
+
+    <div class="done-row">
+      <button class="done-btn" onclick="done()">Done</button>
+    </div>
+
+  </div>
+</div>
+<div class="sub">
+<button onclick="goToFlights()">search</button>
+</div>
+</div>
+
+<!-- Firebase SDK -->
+<script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-app-compat.js"></script>
+<script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-auth-compat.js"></script>
+<script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-firestore-compat.js"></script>
+<script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-analytics-compat.js"></script>
+
+<!-- Firebase Config -->
+<script src="firebase-config.js"></script>
+
+<script src="flightsearch.js.js"></script>
+
+</body>
+</html>

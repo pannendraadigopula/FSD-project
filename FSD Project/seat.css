@@ -1,0 +1,126 @@
+body{
+    font-family: Arial;
+    background: linear-gradient(to right, #e3f2fd, #ffffff);
+    text-align:center;
+}
+
+/* Title */
+.title{
+    color:#0d47a1;
+    margin-top:20px;
+}
+
+/* Plane container */
+.plane{
+    margin:30px auto;
+    width:420px;
+    background:white;
+    padding:20px;
+    border-radius:15px;
+    box-shadow:0 4px 15px rgba(0,0,0,0.1);
+}
+
+/* Row */
+.row{
+    display:flex;
+    justify-content:center;
+    margin:6px;
+}
+
+/* Seat common */
+.seat{
+    height:35px;
+    width:35px;
+    margin:4px;
+    border-radius:6px;
+    cursor:pointer;
+    display:flex;
+    align-items:center;
+    justify-content:center;
+    font-size:12px;
+    color:white;
+    font-weight:bold;
+    transition:0.2s;
+}
+
+/* Seat types */
+.window{
+    background:#0288d1;
+}
+
+.middle{
+    background:#4fc3f7;
+}
+
+.aisle{
+    background:#81d4fa;
+}
+
+/* Hover */
+.seat:hover{
+    transform:scale(1.1);
+}
+
+/* Booked */
+.occupied{
+    background:#b0bec5;
+    cursor:not-allowed;
+}
+
+/* Selected */
+.selected{
+    border:3px solid #0d47a1;
+    background:#01579b !important;
+}
+
+/* Legend */
+.legend{
+    display:flex;
+    justify-content:center;
+    gap:20px;
+    margin:20px;
+    background:white;
+    padding:10px;
+    border-radius:10px;
+}
+
+/* Summary */
+.summary{
+    margin-top:20px;
+    background:white;
+    padding:15px;
+    width:300px;
+    margin-left:auto;
+    margin-right:auto;
+    border-radius:10px;
+    box-shadow:0 4px 10px rgba(0,0,0,0.1);
+}
+
+/* List */
+ul{
+    list-style:none;
+    padding:0;
+}
+
+/* Aisle gap */
+.aisle-gap{
+    width:40px;
+}
+/* Continue Button */
+
+.continue-btn{
+    margin-top:15px;
+    padding:12px 25px;
+    border:none;
+    border-radius:8px;
+    background:#0d47a1;
+    color:white;
+    font-size:16px;
+    cursor:pointer;
+    transition:0.3s;
+}
+
+.continue-btn:hover{
+    background:#1565c0;
+    transform:scale(1.05);
+}

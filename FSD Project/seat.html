@@ -1,0 +1,62 @@
+<!DOCTYPE html>
+<html>
+
+<head>
+<title>SkyReserve Seat Selection</title>
+<link rel="stylesheet" href="seat.css">
+</head>
+
+<body>
+
+<h1 class="title">SkyReserve - Choose Your Seat ✈️</h1>
+
+<div class="legend">
+    <div class="seat window"></div> Window ₹700
+    <div class="seat middle"></div> Middle ₹500
+    <div class="seat aisle"></div> Aisle ₹600
+    <div class="seat occupied"></div> Booked
+</div>
+
+<div class="plane" id="seatContainer"></div>
+
+<div class="summary">
+    <p>Seats Selected: <span id="count">0</span></p>
+    <p>Total Price: ₹ <span id="total">0</span></p>
+
+    <h3>Selected Seats:</h3>
+    <ul id="seatList"></ul>
+</div>
+
+<button class="continue-btn" onclick="goToPassenger()">
+    Continue →
+</button>
+
+<!-- Firebase SDK -->
+<script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-app-compat.js"></script>
+<script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-auth-compat.js"></script>
+<script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-firestore-compat.js"></script>
+<script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-analytics-compat.js"></script>
+
+<!-- Firebase Config -->
+<script src="firebase-config.js"></script>
+
+<script src="seat.js"></script>
+
+<script>
+
+function goToPassenger() {
+
+    // GET TOTAL PRICE
+    let totalPrice = document.getElementById("total").innerText;
+
+    // SAVE TOTAL PRICE
+    localStorage.setItem("flightPrice", totalPrice);
+
+    // GO TO PASSENGER PAGE
+    window.location.href = "passenger.html";
+}
+
+</script>
+
+</body>
+</html>
